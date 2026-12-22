@@ -1,0 +1,24 @@
+---
+description: Use shadcn/ui for all UI elements and install missing setup or components with the CLI
+alwaysApply: true
+---
+
+# shadcn/ui
+
+Build every UI element with shadcn/ui. Do not hand-roll buttons, inputs, dialogs, cards, or other controls that shadcn already provides.
+
+Configuration lives in [components.json](mdc:components.json). Installed components live in [components/ui](mdc:components/ui).
+
+If shadcn/ui is not fully initialized (missing `components.json`, theme tokens, or `cn`), run:
+
+```bash
+pnpm dlx shadcn@latest init
+```
+
+If a component is not installed, add it with the CLI before using it. Example for the button:
+
+```bash
+pnpm dlx shadcn@latest add button
+```
+
+Import from the installed file, for example `@/components/ui/button`.

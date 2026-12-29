@@ -8,6 +8,20 @@
       "when": 1797857277818,
       "tag": "0000_charming_hawkeye",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798132879881,
+      "tag": "0001_add_updated_at",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798132883046,
+      "tag": "0002_seed_example_decks",
+      "breakpoints": true
     }
   ]
 }

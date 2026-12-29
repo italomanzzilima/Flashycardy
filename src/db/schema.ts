@@ -7,6 +7,7 @@ export const decksTable = pgTable("decks", {
   description: varchar({ length: 500 }),
   userId: varchar({ length: 255 }).notNull(),
   createdAt: integer().notNull(),
+  updatedAt: integer(),
 });
 
 // Card table - each card belongs to a deck

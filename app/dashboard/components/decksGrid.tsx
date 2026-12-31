@@ -29,12 +29,12 @@ export async function DecksGrid() {
         </Card>
       ) : (
         decks.map((deck: Deck) => (
-          <Link key={deck.id} href={`/decks/${deck.id}`}>
-            <Card className="rounded-xl border-0 overflow-hidden">
+          <Link key={deck.id} href={`/decks/${deck.id}`} className="w-full">
+            <Card className="rounded-xl border-0 overflow-hidden h-48 flex flex-col w-full">
               <CardHeader>
                 <CardTitle className="text-lg font-semibold">{deck.title}</CardTitle>
               </CardHeader>
-              <CardContent className="flex-1">
+              <CardContent className="flex-1 justify-center items-center">
                 <p className="text-sm text-muted-foreground mb-4 line-clamp-2">
                   {deck.description || "No description"}
                 </p>

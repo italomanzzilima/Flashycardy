@@ -3,13 +3,16 @@ import Link from "next/link";
 import { db } from "@/drizzle"
 import { decksTable } from "@/src/db/schema"
 import { eq } from "drizzle-orm"
+import { verifySession } from "@/lib/dal"
 
 type Deck = typeof decksTable.$inferSelect;
 
-export async function DecksGrid(userId: { userId: string | null }) {
-  const decks: Deck[] = userId.userId
-    ? await db.select().from(decksTable).where(eq(decksTable.userId, userId.userId))
-    : []
+export async function DecksGrid() {
+  const { userId } = await verifySession()
+  const decks: Deck[] = await db
+    .select()
+    .from(decksTable)
+    .where(eq(decksTable.userId, userId))
 
   return (
     <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full px-4 justify-items-center">

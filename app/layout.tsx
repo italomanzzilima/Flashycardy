@@ -36,11 +36,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${poppins.variable} ${poppins.className} ${geistMono.variable} dark h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
-        <ClerkProvider appearance={{ theme: shadcn }}>
+        <ClerkProvider
+          appearance={{ theme: shadcn }}
+          signInUrl="/sign-in"
+          signUpUrl="/sign-up"
+          signInForceRedirectUrl="/dashboard"
+          signUpForceRedirectUrl="/dashboard"
+          signInFallbackRedirectUrl="/dashboard"
+          signUpFallbackRedirectUrl="/dashboard"
+          afterSignOutUrl="/"
+        >
           <header className="border-b px-4 py-6 flex items-center justify-between">
             <h1 className="text-xl font-semibold">
               <Link href="/">Flashycardy</Link>
-            </h1> 
+            </h1>
             <nav className="flex items-center gap-4">
               <Suspense fallback={<Spinner className="h-4 w-4" />}>
                 <Show when="signed-out">

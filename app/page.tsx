@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -28,8 +27,10 @@ export default function Home() {
           Your personal flashcard platform
         </p>
         <div className="mt-8 flex gap-4">
-          <StyledSignInButton>Sign in</StyledSignInButton>
-          <StyledSignUpButton>Sign up</StyledSignUpButton>
+          <Suspense fallback={<Spinner className="h-6 w-6" />}>
+            <StyledSignInButton>Sign in</StyledSignInButton>
+            <StyledSignUpButton>Sign up</StyledSignUpButton>
+          </Suspense>
         </div>
       </main>
     </div>

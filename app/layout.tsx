@@ -62,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </Suspense>
             </nav>
           </header>
-          <main className="flex-1">{children}</main>
+          <main className="flex flex-1 flex-col">{children}</main>
         </ClerkProvider>
       </body>
     </html>
